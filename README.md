@@ -29,6 +29,8 @@ Use `frontend/.env.example` and `backend/.env.example` as templates for each app
 - Frontend app. Run `npm run dev -w frontend` locally. For a separate production deployment, run `npm ci` and `npm run build -w frontend` from the repo root. Publish `frontend/dist` and route client-side URLs to `index.html`. Set `VITE_API_BASE_URL` at build time to the public backend URL including `/api`, such as `https://api.example.com/api`. Leave it empty when the frontend host proxies `/api` to the backend. Vite dev and preview use `PRICEPILOT_API_TARGET` for that proxy.
 - Backend app. Run `npm ci`, `npm run generate -w backend`, and `npm run start -w backend` from the repo root. Configure the backend service's environment using `backend/.env.example`. Set `APP_ORIGIN` to the exact frontend origin, such as `https://app.example.com`. For production accounts, serve both apps over HTTPS on the same site, such as `app.example.com` and `api.example.com`, so refresh cookies work. When the two hosts use unrelated domains, proxy `/api` through the frontend origin for account support.
 
+For the PricePilot Vercel frontend, set the project's Root Directory to `frontend` and leave `VITE_API_BASE_URL` empty. The frontend's `vercel.json` forwards `/api` to the deployed Express backend. If you deploy to a different backend project, update the rewrite destination and redeploy the frontend. To connect directly across origins, set `VITE_API_BASE_URL` to that backend's URL and set backend `APP_ORIGIN` to the exact frontend origin. Check `/api/health` on the frontend URL after redeploying.
+
 ## Run with infrastructure
 
 1. Set `DEMO_MODE=false` in `backend/.env` and generate a unique `JWT_SECRET` of at least 32 characters for accounts.

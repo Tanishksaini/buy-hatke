@@ -1,7 +1,7 @@
 import { Slot } from '@radix-ui/react-slot'
 import { Package, Plus, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { money, useCompare } from '../services/api'
+import { message, money, useCompare } from '../services/api'
 
 export function Button({ asChild, variant = 'primary', className = '', ...props }) {
   const Tag = asChild ? Slot : 'button'
@@ -34,6 +34,6 @@ export function ProductCard({ product }) {
 export function Empty({ children }) { return <div className="empty">{children}</div> }
 export function Status({ query }) {
   if (query.isPending) return <p role="status">Loading…</p>
-  if (query.isError) return <p role="alert">{query.error.response?.data?.error ?? query.error.message}</p>
+  if (query.isError) return <p role="alert">{message(query.error)}</p>
   return null
 }

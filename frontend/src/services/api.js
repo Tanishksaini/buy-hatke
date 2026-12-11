@@ -4,7 +4,11 @@ import { create } from 'zustand'
 
 export const useSession = create(set => ({ user: null, token: null, setSession: session => set({ user: session?.user ?? null, token: session?.accessToken ?? null }) }))
 export const useCompare = create(set => ({ ids: [], toggle: id => set(state => ({ ids: state.ids.includes(id) ? state.ids.filter(value => value !== id) : [...state.ids, id].slice(0, 4) })) }))
-export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '') || '/api'
+const configuredApi = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '')
+// Accept either a backend origin or a complete API base URL.
+export const apiBaseUrl = /^https?:\/\/[^/]+$/i.test(configuredApi ?? '')
+  ? configuredApi + '/api'
+  : configuredApi || '/api'
 export const api = axios.create({ baseURL: apiBaseUrl, timeout: 15000, withCredentials: true })
 api.interceptors.request.use(config => {
   const token = useSession.getState().token
@@ -34,4 +38,8 @@ export const useApi = (path, options = {}) => {
 }
 const formatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 })
 export const money = amount => amount == null ? 'Not available' : formatter.format(amount / 100)
-export const message = cause => cause.response?.data?.error ?? cause.message
+export function message(cause) {
+  const payload = cause?.response?.data
+  return [payload?.error, payload?.error?.message, payload?.message, cause?.message]
+    .find(value => typeof value === 'string' && value.trim()) ?? 'The request failed. Try again.'
+}

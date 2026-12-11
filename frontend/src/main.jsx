@@ -18,6 +18,11 @@ const mobile = [['/', 'Home', Compass], ['/search', 'Search', Search], ['/deals'
 function App() {
   const health = useApi('/health')
   if (health.isPending) return <main className="container page" role="status">Loading PricePilot…</main>
+  if (health.isError || health.data?.status !== 'ok') return <main className="container page">
+    <h1>PricePilot</h1>
+    <p className="notice" role="alert">Could not connect to the PricePilot API. Try again shortly.</p>
+    <button className="button button-primary" disabled={health.isFetching} onClick={() => health.refetch()}>Retry connection</button>
+  </main>
   if (health.data?.quickCommerce) return <QuickCommerceCompare config={health.data.quickCommerce} />
   return <CatalogApp health={health} />
 }
@@ -34,7 +39,7 @@ function CatalogApp({ health }) {
       <div className="header-actions"><NavLink to="/assistant" className="assistant-link"><Sparkles size={17} /><span>AI Assistant</span></NavLink><NavLink to="/search" aria-label="Search"><Search size={20} /></NavLink><NavLink to="/wishlist" aria-label="Wishlist"><Heart size={20} /></NavLink><NavLink to="/notifications" aria-label="Notifications"><Bell size={20} /></NavLink><NavLink to="/profile" aria-label="Profile"><UserRound size={20} /></NavLink></div>
     </div></header>
     {health.data?.demo && <div className="demo-banner">Demo mode · Sample products, photos and prices for exploration</div>}
-    {health.data && !health.data.demo && !health.data.providers.length && <div className="demo-banner">Live data providers are currently unavailable</div>}
+    {health.data && !health.data.demo && !health.data.providers?.length && <div className="demo-banner">Live data providers are currently unavailable</div>}
     <main><Routes><Route path="/" element={<Discover />} /><Route path="/search" element={<SearchPage />} /><Route path="/shopping/:searchId/:productId" element={<ObservedPage />} /><Route path="/product/:id" element={<ProductPage />} /><Route path="/compare" element={<ComparePage />} /><Route path="/deals" element={<DealsPage />} /><Route path="/assistant" element={<AssistantPage />} /><Route path="/profile" element={<ProfilePage key="profile" />} /><Route path="/wishlist" element={<ProfilePage key="wishlist" section="Wishlist" />} /><Route path="/watchlist" element={<ProfilePage key="watchlist" section="Watchlist" />} /><Route path="/notifications" element={<ProfilePage key="notifications" section="Notifications" />} /><Route path="/admin" element={<AdminPage />} /><Route path="*" element={<div className="container page"><h1>Page unavailable</h1><Link to="/">Go to Discover</Link></div>} /></Routes></main>
     {count > 0 && location.pathname !== '/compare' && <Link className="compare-float button button-primary" to="/compare"><Scale size={18} /> Compare ({count}/4)</Link>}
     <footer><div className="container"><strong>PricePilot</strong><span>Store links may earn a commission. Rankings use comparable payable prices.</span></div></footer>
