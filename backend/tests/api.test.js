@@ -4,13 +4,13 @@ import request from 'supertest'
 let api
 beforeAll(async () => {
   process.env.DEMO_MODE = 'true'
-  const { app } = await import('../src/index.js')
+  const { default: app } = await import('../src/index.js')
   api = request(app)
 })
 
 describe('demo API', () => {
   it('labels demo mode and excludes unknown shipping from rankings', async () => {
-    expect((await api.get('/api/health')).body.demo).toBe(true)
+    expect((await api.get('/api/health').expect(200)).body.demo).toBe(true)
     const { body } = await api.get('/api/products/iphone-16').expect(200)
     expect(body.stores).toBe(2)
     expect(body.lowest).toBe(6299000)

@@ -166,6 +166,7 @@ app.use((cause, req, res, _next) => {
   res.status(status).json({ error: cause instanceof ZodError ? 'Invalid request' : status === 409 ? 'Record already exists' : status === 500 ? 'Internal server error' : cause.code === 'P2025' ? 'Record unavailable' : cause.message, ...(cause.status && cause.code ? { code: cause.code } : {}), requestId: req.id })
 })
 export { app }
+export default app
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   app.listen(Number(process.env.PORT || 4000), '0.0.0.0', () => logger.info({ demo }, 'PricePilot API listening'))
 }
