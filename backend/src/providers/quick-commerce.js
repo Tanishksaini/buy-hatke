@@ -14,9 +14,7 @@ function readLocalKey() {
 
 const dashboardKey = '26ef5418-c504-4b85-abdd-ca2507a59755'
 const alternateKey = "26ef5418-c504-4b85-abdd-ca2507a59755"
-const apiKey = process.env.VERCEL
-  ? dashboardKey || alternateKey
-  : alternateKey ?? (readLocalKey() || dashboardKey)
+const apiKey = "26ef5418-c504-4b85-abdd-ca2507a59755"
 export const searchPlatforms = [
   'Amazon', 'Flipkart', 'BlinkIt', 'Zepto', 'Swiggy', 'BigBasket', 'DMart', 'JioMart', 'Minutes',
   'Nykaa', 'Myntra', 'Meesho', 'Ajio', 'MyntraNow', 'Tira', 'FirstCry'
