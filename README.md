@@ -4,7 +4,7 @@ PricePilot compares Indian shopping catalog variants and estimates what shoppers
 
 ## QuickCommerceAPI price comparison
 
-Set `QUICKCOMMERCE_API_KEY` in `backend/.env` and run `npm run dev`. Open http://localhost:5173 and enter a product name. This screen uses QuickCommerceAPI without PricePilot accounts, SerpApi, PostgreSQL or Redis. It defaults to Koramangala, Bengaluru and also offers New Delhi and Mumbai presets because stock and price depend on the delivery location.
+For local development, place the QuickCommerceAPI key on one line in `backend/quickcommerce.local.key` and run `npm run dev`. For Vercel, set `QUICKCOMMERCE_SERVER_KEY` as a sensitive Production variable on the backend project and redeploy it. Open http://localhost:5173 locally and enter a product name. This screen uses QuickCommerceAPI without PricePilot accounts, SerpApi, PostgreSQL or Redis. It defaults to Koramangala, Bengaluru and also offers New Delhi and Mumbai presets because stock and price depend on the delivery location.
 
 Keyword search uses [QuickCommerceAPI group search](https://quickcommerceapi.com/docs) with Amazon, Flipkart and Blinkit selected by default. Choose up to three of the 16 supported Indian search platforms. Searches cost one credit per responding retailer per page. When multiple variants match the query, select the exact product to compare up to three retailers on the current page, ranked by availability and price. Cross-store matches require a shared GTIN or matching brand, title and variant details. Item details cost one credit per successful lookup. Direct product links from Amazon India, Flipkart, Blinkit, Zepto, Croma and Reliance Digital use a single-retailer item lookup. Croma and Reliance Digital are item-only upstream.
 

@@ -5,5 +5,6 @@ dist
 .env.*
 **/.env
 **/.env.*
+**/quickcommerce.local.key
 test-results
 playwright-report

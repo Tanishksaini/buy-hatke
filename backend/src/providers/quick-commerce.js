@@ -1,8 +1,18 @@
 import { z } from 'zod'
+import { readFileSync } from 'node:fs'
 import { error } from '../config.js'
 import { parseRetailerUrl } from './url.js'
 
-const apiKey = process.env.QUICKCOMMERCE_API_KEY?.trim()
+function readLocalKey() {
+  try {
+    return readFileSync(new URL('../../quickcommerce.local.key', import.meta.url), 'utf8').trim()
+  } catch (cause) {
+    if (cause.code !== 'ENOENT') throw cause
+    return undefined
+  }
+}
+
+const apiKey = process.env.QUICKCOMMERCE_SERVER_KEY?.trim() ?? (process.env.VERCEL ? undefined : readLocalKey())
 export const searchPlatforms = [
   'Amazon', 'Flipkart', 'BlinkIt', 'Zepto', 'Swiggy', 'BigBasket', 'DMart', 'JioMart', 'Minutes',
   'Nykaa', 'Myntra', 'Meesho', 'Ajio', 'MyntraNow', 'Tira', 'FirstCry'

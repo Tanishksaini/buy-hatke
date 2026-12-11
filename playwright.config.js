@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 1,
   use: { baseURL: 'http://127.0.0.1:5198', launchOptions: browser ? { executablePath: browser } : {}, trace: 'retain-on-failure' },
   webServer: [
-    { command: 'node backend/src/index.js', url: 'http://127.0.0.1:4028/api/health', env: { DEMO_MODE: 'true', QUICKCOMMERCE_API_KEY: '', PORT: '4028' } },
+    { command: 'node backend/src/index.js', url: 'http://127.0.0.1:4028/api/health', env: { DEMO_MODE: 'true', QUICKCOMMERCE_SERVER_KEY: '', PORT: '4028' } },
     { command: 'node ../node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 5198 --strictPort --configLoader native', cwd: './frontend', env: { PRICEPILOT_API_TARGET: 'http://127.0.0.1:4028' }, url: 'http://127.0.0.1:5198' }
   ],
   projects: [
