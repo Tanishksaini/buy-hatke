@@ -12,9 +12,11 @@ function readLocalKey() {
   }
 }
 
-const dashboardKey = '26ef5418-c504-4b85-abdd-ca2507a59755'
-const alternateKey = "26ef5418-c504-4b85-abdd-ca2507a59755"
-const apiKey = "26ef5418-c504-4b85-abdd-ca2507a59755"
+const dashboardKey = process.env.QUICKCOMMERCE_API_KEY?.trim()
+const alternateKey = process.env.QUICKCOMMERCE_SERVER_KEY?.trim()
+const apiKey = process.env.VERCEL
+  ? dashboardKey || alternateKey
+  : alternateKey ?? (readLocalKey() || dashboardKey)
 export const searchPlatforms = [
   'Amazon', 'Flipkart', 'BlinkIt', 'Zepto', 'Swiggy', 'BigBasket', 'DMart', 'JioMart', 'Minutes',
   'Nykaa', 'Myntra', 'Meesho', 'Ajio', 'MyntraNow', 'Tira', 'FirstCry'

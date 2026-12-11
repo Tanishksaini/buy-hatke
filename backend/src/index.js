@@ -45,7 +45,10 @@ app.use((req, res, next) => {
   next()
 })
 app.use('/api', rateLimit({ windowMs: 60000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false, handler: (req, res) => res.status(429).json({ error: 'Too many requests', requestId: req.id }) }))
-app.get('/api/health', (_req, res) => res.json({ status: 'ok', demo, quickCommerce: quickCommerceConfig, accounts: Boolean(db && process.env.JWT_SECRET?.length >= 32), googleClientId: db ? process.env.GOOGLE_CLIENT_ID ?? null : null, providers: providers.map(([name]) => name) }))
+app.get('/api/health', (_req, res) => {
+  if (process.env.VERCEL_GIT_COMMIT_SHA) res.set('X-PricePilot-Commit', process.env.VERCEL_GIT_COMMIT_SHA)
+  res.json({ status: 'ok', demo, quickCommerce: quickCommerceConfig, accounts: Boolean(db && process.env.JWT_SECRET?.length >= 32), googleClientId: db ? process.env.GOOGLE_CLIENT_ID ?? null : null, providers: providers.map(([name]) => name) })
+})
 app.use('/api/quick-commerce', rateLimit({ windowMs: 60000, limit: 6 }))
 app.post('/api/quick-commerce/search', async (req, res) => {
   res.json(await searchQuickCommerce(searchInput.parse(req.body)))
