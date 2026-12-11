@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test'
+
+test('searches and compares demo listings across layouts', async ({ page }, testInfo) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: /Same product.\s*Better price/ })).toBeVisible()
+  await expect(page.getByText('Demo mode', { exact: false })).toBeVisible()
+  if (process.env.PRICEPILOT_CAPTURE_LAYOUTS) {
+    await page.locator('.product-card').first().scrollIntoViewIfNeeded()
+    await expect.poll(() => page.locator('.product-card img').first().evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.screenshot({ path: testInfo.outputPath('homepage.png'), fullPage: true })
+  }
+  await expect(page.getByText('Route unavailable', { exact: true })).toHaveCount(0)
+  const query = page.getByRole('textbox', { name: 'Product name or store link' })
+  await query.fill('iPhone 16')
+  await expect(page.locator('.suggestions').getByText('Apple iPhone 16')).toBeVisible()
+  await query.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Search results' })).toBeVisible()
+  await page.getByRole('heading', { name: 'Apple iPhone 16' }).getByRole('link').click()
+  await expect(page.getByText('Lowest example price')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Demo Store A' })).toBeVisible()
+  await page.getByRole('checkbox', { name: 'Verified comparable' }).check()
+  await expect(page.getByRole('heading', { name: 'Demo Store C' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Price history' }).click()
+  await expect(page.getByText('More historical data', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Compare products' }).click()
+  await page.getByRole('link', { name: 'Compare (1/4)' }).click()
+  await expect(page.getByRole('table')).toContainText('Apple iPhone 16')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+})

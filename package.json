@@ -1,0 +1,21 @@
+{
+    "name":  "pricepilot",
+    "private":  true,
+    "workspaces":  [
+                       "frontend",
+                       "backend"
+                   ],
+    "scripts":  {
+                    "dev":  "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+                    "build":  "npm run build -w frontend",
+                    "test":  "npm run test -w backend",
+                    "demo":  "npm run build \u0026\u0026 cross-env DEMO_MODE=true npm run serve",
+                    "test:e2e":  "npm run build \u0026\u0026 playwright test",
+                    "serve":  "concurrently -k \"npm run start -w backend\" \"npm run preview -w frontend\""
+                },
+    "devDependencies":  {
+                            "@playwright/test":  "^1.65.2",
+                            "concurrently":  "^9.1.2",
+                            "cross-env":  "^7.0.3"
+                        }
+}
