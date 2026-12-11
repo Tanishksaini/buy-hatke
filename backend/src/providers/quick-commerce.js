@@ -12,7 +12,11 @@ function readLocalKey() {
   }
 }
 
-const apiKey = process.env.QUICKCOMMERCE_SERVER_KEY?.trim() ?? (process.env.VERCEL ? undefined : readLocalKey())
+const dashboardKey = process.env.QUICKCOMMERCE_API_KEY?.trim()
+const alternateKey = process.env.QUICKCOMMERCE_SERVER_KEY?.trim()
+const apiKey = process.env.VERCEL
+  ? dashboardKey || alternateKey
+  : alternateKey ?? (readLocalKey() || dashboardKey)
 export const searchPlatforms = [
   'Amazon', 'Flipkart', 'BlinkIt', 'Zepto', 'Swiggy', 'BigBasket', 'DMart', 'JioMart', 'Minutes',
   'Nykaa', 'Myntra', 'Meesho', 'Ajio', 'MyntraNow', 'Tira', 'FirstCry'
